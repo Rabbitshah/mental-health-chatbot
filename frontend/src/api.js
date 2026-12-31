@@ -48,8 +48,12 @@ API.interceptors.response.use(
         return API(originalRequest);
       } catch (refreshError) {
         clearAuthState();
-        showToast("Your session expired. Please sign in again.");
-        window.location.href = "/login";
+        // Signed-out pages also call the API. Sending them to /login again would
+        // reload the page forever.
+        if (!["/", "/login", "/signup"].includes(window.location.pathname)) {
+          showToast("Your session expired. Please sign in again.");
+          window.location.href = "/login";
+        }
         return Promise.reject(refreshError);
       }
     }
