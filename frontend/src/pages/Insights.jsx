@@ -16,15 +16,7 @@ export default function Insights() {
   const [selectedPeriod, setSelectedPeriod] = useState("week");
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
-  const [moodTrends, setMoodTrends] = useState([
-    { day: "Mon", mood: 7.2, energy: 6.8, stress: 4.5 },
-    { day: "Tue", mood: 8.5, energy: 8.0, stress: 3.2 },
-    { day: "Wed", mood: 6.0, energy: 5.5, stress: 6.8 },
-    { day: "Thu", mood: 5.5, energy: 5.0, stress: 7.5 },
-    { day: "Fri", mood: 7.8, energy: 7.5, stress: 4.0 },
-    { day: "Sat", mood: 9.0, energy: 8.8, stress: 2.5 },
-    { day: "Sun", mood: 8.2, energy: 7.8, stress: 3.0 },
-  ]);
+  const [moodTrends, setMoodTrends] = useState([]);
 
   const [insights, setInsights] = useState([
     {
@@ -64,23 +56,23 @@ export default function Insights() {
   const [weeklyStats, setWeeklyStats] = useState([
     {
       label: "Average Mood",
-      value: "7.6",
+      value: "-",
       max: "10",
       icon: Heart,
       color: "#7EC8A4",
-      progress: 76,
+      progress: 0,
     },
     {
       label: "Energy Levels",
-      value: "7.1",
+      value: "-",
       max: "10",
       icon: Activity,
       color: "#4A90D9",
-      progress: 71,
+      progress: 0,
     },
     {
       label: "Check-in Rate",
-      value: "0",
+      value: "-",
       max: "%",
       icon: CheckCircle2,
       color: "#2C5F8A",
@@ -88,11 +80,11 @@ export default function Insights() {
     },
     {
       label: "Stress Level",
-      value: "4.5",
+      value: "-",
       max: "10",
       icon: Brain,
       color: "#F5A962",
-      progress: 45,
+      progress: 0,
     },
   ]);
   const [topTopics, setTopTopics] = useState([
